@@ -1,403 +1,232 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Wasif Meah | Software Engineering Student</title>
-
-  <!-- Google Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- CSS -->
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wasif Meah, software engineering student</title>
+<meta name="claude:search" content="Interactive portfolio for Wasif Meah, a final-year software engineering student. Visitors drive an illustrated delivery van between stops, and each stop is a project to try: route planning, campus directions, network security, a task app, password safety and a fair queue.">
+<meta name="description" content="Drive the van and try the projects of Wasif Meah, a final-year software engineering student at Cardiff Metropolitan University.">
+<link rel="canonical" href="https://wasifmeah.co.uk/">
+<meta property="og:title" content="Wasif Meah, software engineering student">
+<meta property="og:description" content="Explore a 3D town where every building holds a working project.">
+<meta property="og:url" content="https://wasifmeah.co.uk/">
+<meta property="og:image" content="https://wasifmeah.co.uk/images/share.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23005a3c'/><path d='M6 10l4 13 6-11 6 11 4-13' fill='none' stroke='%23ffd400' stroke-width='3.5'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Wasif Meah","url":"https://wasifmeah.co.uk","affiliation":"Cardiff Metropolitan University","sameAs":["https://github.com/wasifmeah","https://www.linkedin.com/in/wasif-meah-44a9aa303"]}
+</script>
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to projects</a>
 
-  <div class="background-blur blur-one"></div>
-  <div class="background-blur blur-two"></div>
-  <div class="background-blur blur-three"></div>
-
-  <!-- Navbar -->
-  <header class="navbar">
-    <div class="container nav-content">
-      <h2 class="logo">Wasif Meah</h2>
-
-      <nav>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+<header class="drive" id="top">
+  <canvas id="road" tabindex="0" role="img" aria-label="A small island town with a delivery van. Use Next stop to visit each project, or drive with the arrow keys."></canvas>
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="#top">Wasif Meah</a>
+    <a href="#main">Projects</a>
+    <a href="#why">Why hire me</a>
+    <a href="https://github.com/wasifmeah">GitHub</a>
+    <a href="https://www.linkedin.com/in/wasif-meah-44a9aa303">LinkedIn</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="wrap hero">
+    <div class="intro">
+      <h1>Software built around real problems</h1>
+      <p>I’m Wasif Meah, a final-year software engineering student at Cardiff Metropolitan University. Each building in this town holds a working demonstration of a project.</p>
     </div>
-  </header>
+    <div class="stopsign" aria-live="polite">
+      <h2 id="stop-title">Loading the van</h2>
+      <p id="stop-text">Press Next stop to set off.</p>
+      <a id="stop-link" href="#round">Try it</a>
+    </div>
+  </div>
+  <div class="wrap pedals">
+    <button type="button" id="back">Back</button>
+    <button type="button" id="next" class="go">Next stop</button>
+    <span id="tally"></span>
+    <span id="hint" hidden>Tap anywhere to drive there<span class="wide">, or use W A S D</span></span>
+  </div>
+</header>
 
-  <!-- Hero Section -->
-  <section class="hero" id="home">
-
-    <div class="hero-content">
-
-      <span class="hero-subtitle">
-        SOFTWARE ENGINEERING STUDENT
-      </span>
-
-      <h1>
-        Hi, I'm <span>Wasif</span>
-      </h1>
-
-      <p>
-        Building modern applications, networking systems,
-        and user-focused digital experiences through
-        software engineering, web development,
-        and infrastructure design.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="#projects" class="btn-primary">
-          View Projects
-        </a>
-
-        <a href="#contact" class="btn-secondary">
-          Contact Me
-        </a>
+<main id="main">
+  <section class="job" id="round">
+    <div class="wrap">
+      <div>
+        <h2>Finding the shortest delivery round</h2>
+        <p>I’ve driven delivery rounds for Amazon and Tesco, so I’ve seen how much time a poor route wastes. Select all eight stops in the order you’d drive them, then compare your round with the shortest one possible.</p>
+        <details>
+          <summary>How it works</summary>
+          <p>Eight stops can be visited in 40,320 orders. The Held–Karp algorithm stores the shortest way to reach each stop through each group of stops and reuses those answers. That takes about 3,600 steps, and the answer is exact.</p>
+        </details>
       </div>
-
-    </div>
-
-  </section>
-
-  <!-- About -->
-  <section id="about" class="section">
-    <div class="container">
-      <h2>About <span>Me</span></h2>
-
-      <div class="about-grid">
-        <p>
-          I am currently studying BSc Software Engineering at Cardiff
-          Metropolitan University, developing strong foundations in
-          object-oriented programming, algorithms, networking, and
-          web technologies.
-        </p>
-
-        <p>
-          Alongside my studies, I have developed communication,
-          teamwork, and leadership skills through Amazon delivery,
-          tutoring, and volunteering as a youth leader.
+      <div class="demo">
+        <div class="map" id="map">
+          <svg viewBox="0 0 100 70" aria-hidden="true">
+            <path class="grid" d="M10 0V70M20 0V70M30 0V70M40 0V70M50 0V70M60 0V70M70 0V70M80 0V70M90 0V70M0 10H100M0 20H100M0 30H100M0 40H100M0 50H100M0 60H100"/>
+            <polyline id="best"/><polyline id="yours"/>
+          </svg>
+          <div id="stops"></div>
+        </div>
+        <p id="result" role="status"></p>
+        <p class="controls">
+          <button type="button" id="undo">Undo</button>
+          <button type="button" id="solve">Show the shortest</button>
+          <button type="button" id="again">New round</button>
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Capabilities -->
-  <section class="section">
-    <div class="container">
-      <h2>Capabilities / What I Can <span>Do</span></h2>
-
-      <p></p>
-
-      <div class="tech-tags">
-        <span>Python</span>
-        <span>Java</span>
-        <span>C++</span>
-        <span>GameMaker</span>
+  <section class="job tint" id="campus">
+    <div class="wrap">
+      <div>
+        <h2>Helping new students find the right building</h2>
+        <p><b>Campus Navigation</b> is a web app I built for searching buildings, checking opening times and seeing them on a map. Its directions were sample text, so this is the next step: real route finding.</p>
+        <p>Pick a building, then tap any path square to close it. The route changes straight away.</p>
+        <p class="tools">HTML, CSS, JavaScript, Leaflet</p>
+        <details><summary>See the original app</summary><img src="images/campus-navigation.png" width="868" height="768" loading="lazy" alt="Four Campus Navigation screens: search, result, building information and route map"></details>
       </div>
-
-      <ul>
-        <li>Object-oriented programming</li>
-        <li>Algorithms & logic</li>
-        <li>Problem solving</li>
-        <li>Application development</li>
-      </ul>
-
-      <div class="proof-box">
-        <h4>Connectivity Test</h4>
-
- 
-
-  <!-- Skills -->
-  <section id="skills" class="section dark-section">
-    <div class="container">
-      <h2>Technical <span>Skills</span></h2>
-
-      <div class="skills-grid">
-
-        <div class="card">Python</div>
-        <div class="card">Java</div>
-        <div class="card">C++</div>
-        <div class="card">Object-Oriented Programming</div>
-        <div class="card">Algorithms & Data Structures</div>
-        <div class="card">Web Technologies</div>
-        <div class="card">Computer Networks</div>
-        <div class="card">Cybersecurity Basics</div>
-        <div class="card">Agile Development</div>
-
+      <div class="demo">
+        <p class="controls" id="places" role="group" aria-label="Where to?"></p>
+        <div id="campusgrid"></div>
+        <p id="campusnote" role="status"></p>
       </div>
     </div>
   </section>
 
-  <!-- Projects -->
-  <section id="projects" class="section">
-    <div class="container">
-      <h2>Featured <span>Projects</span></h2>
-
-      <div class="project-grid">
-
-        <div class="featured-card">
-          <div class="project-images">
-            <img src="images/campus-navigation.png" alt="Campus Navigation App">
-          </div>
-
-          <div class="project-content">
-            <span class="project-label">
-              Web Application Development
-            </span>
-
-            <h3>Website Development</h3>
-
-            <p>
-              Designed a campus navigation web app to help users search university buildings, access
-              location details, and generate step-by-step routes across campus.
-            </p>
-
-            <div class="tech-tags">
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>JavaScript</span>
-              <span>Responsive Design</span>
-              <span>UI/UX</span>
-            </div>
-
-            <ul>
-              <li>Searchable campus locations</li>
-              <li>Building information system</li>
-              <li>Interactive route navigation</li>
-              <li>Responsive layout</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="featured-card">
-          <div class="project-images network-grid">
-            <img src="images/network-topology.png" alt="Network Topology">
-            <img src="images/vlan-config.png" alt="VLAN Configuration">
-          </div>
-
-          <div class="project-content">
-            <span class="project-label">
-              Network Design & Security
-            </span>
-
-            <h3>Network Engineering</h3>
-
-            <p>
-              Turned network design and security concepts into a practical portfolio showcase.
-            </p>
-
-            <div class="tech-tags">
-              <span>Packet Tracer</span>
-              <span>VLANs</span>
-              <span>Subnetting</span>
-              <span>Routing</span>
-              <span>Cybersecurity</span>
-            </div>
-
-            <ul>
-              <li>VLAN segmentation & IP planning</li>
-              <li>Inter-VLAN communication</li>
-              <li>Security & guest network isolation</li>
-              <li>Enterprise network architecture</li>
-              <li>Connectivity testing & configuration</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="featured-card">
-          <div class="project-images mobile-grid">
-            <img src="images/taskease-home.png" alt="TaskEase Home">
-            <img src="images/taskease-manager.png" alt="TaskEase Manager View">
-            <img src="images/taskease-employee.png" alt="TaskEase Employee View">
-          </div>
-
-          <div class="project-content">
-            <span class="project-label">
-              Mobile Application Development
-            </span>
-
-            <h3>TaskEase</h3>
-
-            <p>
-              Developed a mobile task management application
-              using React Native and Expo to support workplace
-              productivity, communication, and task tracking
-              through role-based workflows.
-            </p>
-
-            <div class="tech-tags">
-              <span>React Native</span>
-              <span>Expo</span>
-              <span>JavaScript</span>
-              <span>Accessibility</span>
-              <span>UI/UX</span>
-            </div>
-
-            <ul>
-              <li>Role-based manager & employee interfaces</li>
-              <li>Task creation & progress tracking</li>
-              <li>Interactive comment system</li>
-              <li>Accessibility & large text functionality</li>
-              <li>Responsive mobile-first UI design</li>
-            </ul>
-          </div>
-        </div>
-
+  <section class="job" id="network">
+    <div class="wrap">
+      <div>
+        <h2>Keeping guest Wi-Fi away from private systems</h2>
+        <p>I designed a <b>three-floor network</b> in Cisco Packet Tracer, with six VLANs keeping groups of users apart. Send a message between two devices and see whether my rules let it through.</p>
+        <p class="tools">Packet Tracer, VLANs, subnetting, inter-VLAN routing</p>
+        <details><summary>See the original design</summary><img src="images/network-topology.png" width="733" height="615" loading="lazy" alt="Network diagram: one core switch connected to three floor switches, each serving several PCs"></details>
       </div>
-    </div>
-  </section>
-  <section id="experience" class="section dark-section">
-    <div class="container">
-      <h2>Work <span>Experience</span></h2>
-
-      <div class="timeline">
-
-        <div class="experience-card">
-          <img src="images/amazon-logo.png" alt="Amazon Experience">
-
-          <div class="experience-content">
-            <span class="experience-label">
-              Logistics & Operations
-            </span>
-
-            <h3>Amazon Delivery Associate</h3>
-
-            <p>
-              Worked within a fast-paced logistics environment,
-              managing deliveries, time-sensitive routes,
-              customer interaction, and operational efficiency
-              while maintaining high performance standards.
-            </p>
-
-            <div class="tech-tags">
-              <span>Time Management</span>
-              <span>Logistics</span>
-              <span>Problem Solving</span>
-              <span>Customer Service</span>
-            </div>
-
-            <ul>
-              <li>Managed delivery schedules efficiently</li>
-              <li>Worked under pressure in fast-paced environments</li>
-              <li>Developed strong organisational skills</li>
-              <li>Handled customer interactions professionally</li>
-              <li>Maintained reliability and consistency</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="experience-card">
-          <img src="images/flavours-of-india.png" alt="Flavours Of India">
-
-          <div class="experience-content">
-            <span class="experience-label">
-              Customer Service & Operations
-            </span>
-
-            <h3>Cashier — Flavours Of India</h3>
-
-            <p>
-              Worked in a fast-paced restaurant environment handling
-              customer service, payment processing, order management,
-              and team coordination during busy operational hours.
-            </p>
-
-            <div class="tech-tags">
-              <span>Customer Service</span>
-              <span>Communication</span>
-              <span>Teamwork</span>
-              <span>Operations</span>
-            </div>
-
-            <ul>
-              <li>Handled customer interactions professionally</li>
-              <li>Managed orders & payment systems</li>
-              <li>Worked efficiently under pressure</li>
-              <li>Collaborated within a team environment</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="experience-card">
-          <img src="images/community-leadership.png" alt="Arabic Tutoring & Leadership">
-
-          <div class="experience-content">
-            <span class="experience-label">
-              Leadership & Education
-            </span>
-
-            <h3>Volunteer Youth Leader & Arabic Tutor</h3>
-
-            <p>
-              Volunteered in a community learning environment
-              supporting young learners through Arabic teaching,
-              mentoring, and educational guidance while helping
-              build confidence, discipline, and engagement.
-            </p>
-
-            <div class="tech-tags">
-              <span>Leadership</span>
-              <span>Teaching</span>
-              <span>Communication</span>
-              <span>Mentoring</span>
-              <span>Community Service</span>
-            </div>
-
-            <ul>
-              <li>Taught and supported Arabic language learning</li>
-              <li>Planned engaging educational activities</li>
-              <li>Mentored students and encouraged confidence</li>
-              <li>Promoted teamwork and positive behaviour</li>
-              <li>Developed strong communication skills</li>
-            </ul>
-          </div>
-        </div>
-
+      <div class="demo">
+        <svg id="net" viewBox="0 0 600 340" role="img" aria-label="Three devices connect through their own switches to a core switch, which leads to the internet"></svg>
+        <p class="controls">
+          <label>From <select id="from"></select></label>
+          <label>To <select id="to"></select></label>
+          <button type="button" id="send">Send</button>
+        </p>
+        <p id="netnote" role="status">A simplified model. The internet link is added for this demo.</p>
       </div>
     </div>
   </section>
 
-  <!-- Contact -->
-  <section id="contact" class="section">
-
-    <div class="container">
-
-      <h2>Get In <span>Touch</span></h2>
-
-      <div class="contact-grid">
-
-        <a href="mailto:your@email.com" class="contact-card">
-          <h3>Email</h3>
-          <p>Send me a message</p>
-        </a>
-
-        <a href="https://github.com/yourgithub" target="_blank" class="contact-card">
-          <h3>GitHub</h3>
-          <p>View my projects</p>
-        </a>
-
-        <a href="https://linkedin.com" target="_blank" class="contact-card">
-          <h3>LinkedIn</h3>
-          <p>Connect professionally</p>
-        </a>
-
+  <section class="job tint" id="tasks">
+    <div class="wrap">
+      <div>
+        <h2>Keeping managers and staff on the same page</h2>
+        <p><b>TaskEase</b> is a mobile app with a manager view and an employee view. Add a task on one phone and watch it arrive on the other.</p>
+        <p>In the original, the status buttons were too dark to read. I’ve fixed that here.</p>
+        <p class="tools">React Native, Expo, JavaScript</p>
+        <details><summary>See the original app</summary><div class="phones"><img src="images/taskease-manager.png" width="267" height="602" loading="lazy" alt="TaskEase manager view"><img src="images/taskease-employee.png" width="288" height="655" loading="lazy" alt="TaskEase employee view"></div></details>
       </div>
-
+      <div class="demo handsets" id="handsets">
+        <div class="phone">
+          <h3>Manager</h3>
+          <form id="addtask">
+            <label for="tasktitle">New task</label>
+            <input id="tasktitle" maxlength="40" value="Load the van" autocomplete="off">
+            <button>Add task</button>
+          </form>
+          <ul id="managerlist"></ul>
+        </div>
+        <div class="phone">
+          <h3>Employee</h3>
+          <label class="switch"><input type="checkbox" id="bigtext"> Large text</label>
+          <ul id="stafflist"></ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <script src="script.js"></script>
+  <section class="job" id="caravans">
+    <div class="wrap">
+      <div>
+        <h2>Renting out caravans that sit unused</h2>
+        <p><b>RentMyCaravan.io</b> is a rental site I built with a coursemate. Owners can create an account and manage their listings.</p>
+        <p>Looking back, I found a serious mistake: it saved passwords exactly as people typed them. Type a made-up one to see what a thief would find, before and after the fix.</p>
+        <p class="tools">HTML, CSS, JavaScript</p>
+        <p><a href="https://github.com/wasifmeah/rentacaravan.io">See the code on GitHub</a></p>
+        <details><summary>See the original site</summary><img src="images/rentmycaravan.png" width="1100" height="760" loading="lazy" alt="RentMyCaravan.io home page listing caravans with photos and daily prices"></details>
+      </div>
+      <div class="demo">
+        <label for="secret">Made-up password (never use a real one)</label>
+        <input id="secret" maxlength="24" value="seaside123" autocomplete="off" spellcheck="false">
+        <div class="vault bad"><h3>What the first version stored</h3><code id="plain"></code></div>
+        <div class="vault good"><h3>What a safe version stores</h3><code id="hashed"></code></div>
+        <p id="hashnote">Change one letter and the whole result changes. It can’t be turned back into the password.</p>
+      </div>
+    </div>
+  </section>
 
+  <section class="job now" id="queue">
+    <div class="wrap">
+      <div>
+        <h2>When everyone is waiting, who should go first?</h2>
+        <p>That’s the question behind my <b>dissertation</b>, which is in progress: designing and evaluating an AI prototype that prioritises people by urgency, using healthcare as the case study.</p>
+        <p>Try three ways of ordering the same queue. Each one has a cost.</p>
+      </div>
+      <div class="demo">
+        <p class="controls" id="rules" role="group" aria-label="Queue rule"></p>
+        <ol id="people"></ol>
+        <p id="queuenote" role="status"></p>
+        <p class="small">Made-up people, 10 minutes each. This shows the trade-off and isn’t my prototype or a medical tool.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="wrap">
+    <h2>Why hire me</h2>
+    <dl>
+      <div><dt>I’ve been the person using the system</dt><dd>I’ve followed route software against a delivery deadline and worked a till during a rush. I know what a slow screen or a confusing button costs the person using it.</dd></div>
+      <div><dt>I can explain things clearly</dt><dd>I’ve tutored Arabic since 2024. If someone doesn’t understand, I find another way to explain it, and I do the same with code.</dd></div>
+      <div><dt>I go back and fix my mistakes</dt><dd>This site includes three I’ve gone back to: sample directions, unreadable buttons and unsafe passwords.</dd></div>
+      <div><dt>I turn up and take responsibility</dt><dd>I’ve worked alongside my degree and volunteered as a youth leader since 2022.</dd></div>
+    </dl>
+    <h2 class="gap" id="experience">Experience and education</h2>
+    <ul class="log">
+      <li><b>Delivery driver, Tesco</b><span>From July 2026</span></li>
+      <li><b>Delivery associate, Amazon</b><span>May 2025 to July 2026</span></li>
+      <li><b>BSc Software Engineering, Cardiff Metropolitan University</b><span>From September 2024, predicted First</span></li>
+      <li><b>Arabic tutor, part-time</b><span>From September 2024</span></li>
+      <li><b>Cashier, Flavours of India</b><span>September 2024 to May 2025</span></li>
+      <li><b>Volunteer youth leader</b><span>From August 2022</span></li>
+      <li><b>BTEC Level 3 Extended Diploma in IT, Coleg Gwent</b><span>2022 to 2024, DDM</span></li>
+    </ul>
+  </section>
+</main>
+
+<dialog id="inside" aria-label="Project">
+  <button type="button" id="leave">Close</button>
+  <div id="inside-body"></div>
+</dialog>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Looking for a software developer?</h2>
+    <p>I’m open to graduate and junior roles. Email me or message me on LinkedIn, and I’ll get back to you.</p>
+    <p class="actions">
+      <a class="button" href="mailto:meahwasif@gmail.com">meahwasif@gmail.com</a>
+      <a href="https://www.linkedin.com/in/wasif-meah-44a9aa303">LinkedIn</a>
+      <a href="https://github.com/wasifmeah">GitHub</a>
+    </p>
+    <p class="small">I built this site with help from AI. The projects are my own, so ask me how anything works.</p>
+  </div>
+</footer>
+<script>
+  // If a browser can't run the 3D town, show the flat version instead.
+  window.useFlatScene = () => { const s = document.createElement("script"); s.src = "js/drive.js"; document.body.append(s); };
+</script>
+<script type="module" src="js/town.js" onerror="useFlatScene()"></script>
+<script src="js/puzzle.js"></script>
+<script src="js/campus.js"></script>
+<script src="js/network.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/password.js"></script>
+<script src="js/queue.js"></script>
 </body>
 </html>
