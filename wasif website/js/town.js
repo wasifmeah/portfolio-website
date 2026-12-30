@@ -610,7 +610,7 @@ dialog.addEventListener("close", () => { borrowed?.section.append(borrowed.conte
 // Slide the picture sideways or down so the road sign never covers the building.
 function frameView() {
   const w = canvas.clientWidth, h = canvas.clientHeight, tall = w / h < 0.9;
-  if (touring) camera.setViewOffset(w, h, tall ? 0 : -w * 0.2, tall ? -h * 0.2 : -h * 0.05, w, h);
+  if (touring) camera.setViewOffset(w, h, tall ? 0 : -w * 0.2, tall ? -h * 0.2 : -h * 0.13, w, h);
   else camera.setViewOffset(w, h, tall ? 0 : w * 0.15, tall ? -h * 0.17 : 0, w, h);
 }
 new ResizeObserver(() => {
